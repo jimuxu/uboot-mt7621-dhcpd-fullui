@@ -410,11 +410,7 @@ int start_web_failsafe(void)
 	httpd_register_uri_handler(inst, "/upload", &upload_handler, NULL);
 	httpd_register_uri_handler(inst, "/result", &result_handler, NULL);
 	httpd_register_uri_handler(inst, "/version", &version_handler, NULL);
-	if (!IS_ENABLED(CONFIG_FAILSAFE_LEGACY_MODE)) {
-		httpd_register_uri_handler(inst, "/sysinfo", &sysinfo_handler, NULL);
-		httpd_register_uri_handler(inst, "/backupinfo", &backupinfo_handler, NULL);
-		httpd_register_uri_handler(inst, "/backup", &backup_handler, NULL);
-	}
+	/* sysinfo/backup handlers removed to fit 192K partition */
 	httpd_register_uri_handler(inst, "/reboot", &reboot_handler, NULL);
 
 	httpd_register_uri_handler(inst, "/main.js", &js_handler, NULL);
