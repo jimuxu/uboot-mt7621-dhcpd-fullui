@@ -9,8 +9,6 @@ obj-y += fsdata/
 endif
 
 obj-y += fs.o failsafe.o
-ifneq ($(CONFIG_FAILSAFE_LEGACY_MODE),y)
-obj-y += failsafe_sysbackup.o
-endif
+# sysbackup removed to fit 192K u-boot partition
 
 endif
