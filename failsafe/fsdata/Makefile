@@ -13,10 +13,6 @@ obj-y += booting.o
 FILE_booting.o := booting.html
 FSPATH_booting.o := booting.html
 
-obj-y += backup.o
-FILE_backup.o := backup.html
-FSPATH_backup.o := backup.html
-
 obj-y += fail.o
 FILE_fail.o := fail.html
 FSPATH_fail.o := fail.html
