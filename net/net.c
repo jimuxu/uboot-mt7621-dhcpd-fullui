@@ -341,6 +341,7 @@ void net_auto_load(void)
 		net_set_state(NETLOOP_SUCCESS);
 		return;
 	}
+#ifdef CONFIG_CMD_TFTPBOOT
 	if (net_check_prereq(TFTPGET)) {
 /* We aren't expecting to get a serverip, so just accept the assigned IP */
 #ifdef CONFIG_BOOTP_SERVERIP
@@ -352,6 +353,10 @@ void net_auto_load(void)
 		return;
 	}
 	tftp_start(TFTPGET);
+#else
+	printf("TFTP disabled, skipping autoload\n");
+	net_set_state(NETLOOP_SUCCESS);
+#endif
 }
 
 static void net_init_loop(void)
@@ -466,6 +471,7 @@ restart:
 		net_dev_exists = 1;
 		net_boot_file_size = 0;
 		switch (protocol) {
+#ifdef CONFIG_CMD_TFTPBOOT
 		case TFTPGET:
 #ifdef CONFIG_CMD_TFTPPUT
 		case TFTPPUT:
@@ -473,6 +479,7 @@ restart:
 			/* always use ARP to get server ethernet address */
 			tftp_start(protocol);
 			break;
+#endif
 #ifdef CONFIG_CMD_TFTPSRV
 		case TFTPSRV:
 			tftp_start_server();
